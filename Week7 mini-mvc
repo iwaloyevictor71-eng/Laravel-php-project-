@@ -1,1 +1,12 @@
 
+# Week 7 - Mini MVC Framework
+
+A simple PHP MVC framework built using Object-Oriented Programming.
+
+## Components
+- Request
+- Response
+- Router
+- Controller
+- View
+- Routes
