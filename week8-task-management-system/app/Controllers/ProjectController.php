@@ -62,6 +62,27 @@ class ProjectController
             ':id' => $projectId,
             ':user_id' => $userId
         ]);
-    }
+    
+public function update(
+    int $projectId,
+    string $name,
+    string $description,
+    int $userId
+): bool {
+    $sql = "UPDATE projects
+            SET name = :name,
+                description = :description
+            WHERE id = :id AND user_id = :user_id";
+
+    $stmt = $this->db->prepare($sql);
+
+    return $stmt->execute([
+        ':name' => $name,
+        ':description' => $description,
+        ':id' => $projectId,
+        ':user_id' => $userId
+    ]);
 }
+
+
 
