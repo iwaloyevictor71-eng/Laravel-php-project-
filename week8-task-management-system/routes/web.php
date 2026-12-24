@@ -12,5 +12,9 @@ $routes = [
     'projects' => [ProjectController::class, 'getAll'],
     'tasks' => [TaskController::class, 'getAll'],
     'categories' => [CategoryController::class, 'getAll']
+'logout' => [\App\Controllers\LogoutController::class, 'logout'],
 ];
+
+
+
 
