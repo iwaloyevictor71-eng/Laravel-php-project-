@@ -39,3 +39,32 @@ class AuthController
     }
 }
 
+public function login(string $email, string $password): bool
+{
+    $sql = "SELECT * FROM users WHERE email = :email";
+
+    $stmt = $this->db->prepare($sql);
+
+    $stmt->execute([
+        ':email' => $email
+    ]);
+
+    $user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if ($user && password_verify($password, $user['password'])) {
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+
+        session_regenerate_id(true);
+
+        $_SESSION['user_id'] = $user['id'];
+        $_SESSION['user_name'] = $user['name'];
+
+        return true;
+    }
+
+    return false;
+}
+
+
