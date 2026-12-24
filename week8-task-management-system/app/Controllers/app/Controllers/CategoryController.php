@@ -37,3 +37,15 @@ class CategoryController
     }
 }
 
+public function delete(int $categoryId): bool
+{
+    $sql = "DELETE FROM categories WHERE id = :id";
+
+    $stmt = $this->db->prepare($sql);
+
+    return $stmt->execute([
+        ':id' => $categoryId
+    ]);
+}
+
+
