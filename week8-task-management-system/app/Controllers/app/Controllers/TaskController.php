@@ -91,5 +91,37 @@ class TaskController
             ':id' => $taskId
         ]);
     }
+public function update(
+    int $taskId,
+    string $title,
+    string $description,
+    string $status
+): bool {
+    $allowedStatuses = [
+        'Pending',
+        'In Progress',
+        'Completed'
+    ];
+
+    if (!in_array($status, $allowedStatuses, true)) {
+        return false;
+    }
+
+    $sql = "UPDATE tasks
+            SET title = :title,
+                description = :description,
+                status = :status
+            WHERE id = :id";
+
+    $stmt = $this->db->prepare($sql);
+
+    return $stmt->execute([
+        ':title' => $title,
+        ':description' => $description,
+        ':status' => $status,
+        ':id' => $taskId
+    ]);
+}
+
 }
 
